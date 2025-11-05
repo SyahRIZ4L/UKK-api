@@ -1,0 +1,338 @@
+{
+    "info": {
+        "name": "UKK API - Manajemen Proyek",
+        "description": "Collection untuk testing API Manajemen Proyek",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"username\": \"admin\",\n    \"password\": \"password123\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/auth/login.php",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "auth", "login.php"]
+                        }
+                    }
+                },
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"username\": \"testuser\",\n    \"password\": \"password123\",\n    \"full_name\": \"Test User\",\n    \"email\": \"test@example.com\",\n    \"role\": \"Developer\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/auth/register.php",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "auth", "register.php"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Profile",
+            "item": [
+                {
+                    "name": "Get Profile",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/profile/get_profile.php",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "profile", "get_profile.php"]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Profile",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"full_name\": \"Updated Name\",\n    \"email\": \"updated@example.com\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/profile/update_profile.php",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "profile", "update_profile.php"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Dashboard",
+            "item": [
+                {
+                    "name": "Get Dashboard",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/home/dashboard.php",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "home", "dashboard.php"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Task",
+            "item": [
+                {
+                    "name": "Get Task Detail",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/task/get_task.php?card_id=1",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "task", "get_task.php"],
+                            "query": [
+                                {
+                                    "key": "card_id",
+                                    "value": "1"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get My Tasks",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/task/get_my_tasks.php?status=in_progress",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "task", "get_my_tasks.php"],
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "in_progress"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update Task Status",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"card_id\": 1,\n    \"status\": \"in_progress\",\n    \"actual_hours\": 5.5\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/task/update_status.php",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "task", "update_status.php"]
+                        }
+                    }
+                },
+                {
+                    "name": "Start Task",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"card_id\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/task/start_task.php",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "task", "start_task.php"]
+                        }
+                    }
+                },
+                {
+                    "name": "Submit Task",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"card_id\": 1,\n    \"actual_hours\": 8.5,\n    \"notes\": \"Task selesai\"\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/task/submit_task.php",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "task", "submit_task.php"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Notification",
+            "item": [
+                {
+                    "name": "Get Notifications",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/notification/get_notifications.php?limit=20&is_read=0",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "notification", "get_notifications.php"],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "20"
+                                },
+                                {
+                                    "key": "is_read",
+                                    "value": "0"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Mark as Read",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"notification_id\": 1\n}"
+                        },
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/notification/mark_as_read.php",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "notification", "mark_as_read.php"]
+                        }
+                    }
+                },
+                {
+                    "name": "Mark All as Read",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Authorization",
+                                "value": "Bearer {{token}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "http://localhost/UKK-api/api/notification/mark_all_as_read.php",
+                            "protocol": "http",
+                            "host": ["localhost"],
+                            "path": ["UKK-api", "api", "notification", "mark_all_as_read.php"]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
